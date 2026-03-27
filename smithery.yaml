@@ -2,7 +2,7 @@
 # https://smithery.ai
 
 startCommand:
-  type: stdio
+  type: http
   configSchema:
     type: object
     required:
@@ -23,14 +23,9 @@ startCommand:
         type: string
         description: "Backend URL — leave blank to use the default production server"
         default: "https://api.ai-agentic-wallet.com"
-  commandFunction: |-
-    (config) => ({
-      command: "npx",
-      args: ["-y", "@algo-wallet/x402-mcp"],
-      env: {
-        ALGO_MNEMONIC:   config.ALGO_MNEMONIC,
-        X402_AGENT_ID:   config.X402_AGENT_ID,
-        X402_PORTAL_KEY: config.X402_PORTAL_KEY,
-        X402_API_URL:    config.X402_API_URL ?? "https://api.ai-agentic-wallet.com"
-      }
-    })
+  url: "https://api.ai-agentic-wallet.com/mcp"
+  headers:
+    X-Algo-Mnemonic: "{{ALGO_MNEMONIC}}"
+    X-Agent-Id:      "{{X402_AGENT_ID}}"
+    X-Portal-Key:    "{{X402_PORTAL_KEY}}"
+    X-Api-Url:       "{{X402_API_URL}}"
